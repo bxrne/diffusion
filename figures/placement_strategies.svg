@@ -1,0 +1,133 @@
+<svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="450" y="25" text-anchor="middle" font-size="17" font-weight="bold" fill="#333">Layer-Wise LoRA Placement Configurations</text>
+  
+  <!-- Legend -->
+  <g>
+    <rect x="320" y="45" width="15" height="15" fill="#4caf50" rx="2"/>
+    <text x="340" y="57" font-size="11" fill="#555">LoRA enabled</text>
+    <rect x="450" y="45" width="15" height="15" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="2"/>
+    <text x="470" y="57" font-size="11" fill="#555">Frozen</text>
+  </g>
+  
+  <!-- Config A: Full fine-tuning -->
+  <g>
+    <text x="100" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">A: Full Fine-Tuning</text>
+    <rect x="55" y="105" width="90" height="45" fill="#ffeb3b" stroke="#f57f17" stroke-width="2" rx="3"/>
+    <text x="100" y="130" text-anchor="middle" font-size="10" fill="#333">Encoder</text>
+    <rect x="55" y="155" width="90" height="35" fill="#ffeb3b" stroke="#f57f17" stroke-width="2" rx="3"/>
+    <text x="100" y="175" text-anchor="middle" font-size="10" fill="#333">Bottleneck</text>
+    <rect x="55" y="195" width="90" height="45" fill="#ffeb3b" stroke="#f57f17" stroke-width="2" rx="3"/>
+    <text x="100" y="220" text-anchor="middle" font-size="10" fill="#333">Decoder</text>
+    <text x="100" y="255" text-anchor="middle" font-size="9" fill="#666">~400M params</text>
+  </g>
+  
+  <!-- Config B: All attention -->
+  <g>
+    <text x="230" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">B: All Attention</text>
+    <rect x="185" y="105" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="230" y="130" text-anchor="middle" font-size="10" fill="#fff">Encoder</text>
+    <rect x="185" y="155" width="90" height="35" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="230" y="175" text-anchor="middle" font-size="10" fill="#fff">Bottleneck</text>
+    <rect x="185" y="195" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="230" y="220" text-anchor="middle" font-size="10" fill="#fff">Decoder</text>
+    <text x="230" y="255" text-anchor="middle" font-size="9" fill="#666">~8M params</text>
+  </g>
+  
+  <!-- Config C: Encoder only -->
+  <g>
+    <text x="360" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">C: Encoder Only</text>
+    <rect x="315" y="105" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="360" y="130" text-anchor="middle" font-size="10" fill="#fff">Encoder</text>
+    <rect x="315" y="155" width="90" height="35" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="360" y="175" text-anchor="middle" font-size="10" fill="#666">Bottleneck</text>
+    <rect x="315" y="195" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="360" y="220" text-anchor="middle" font-size="10" fill="#666">Decoder</text>
+    <text x="360" y="255" text-anchor="middle" font-size="9" fill="#666">~3.6M params</text>
+  </g>
+  
+  <!-- Config D: Decoder only -->
+  <g>
+    <text x="490" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">D: Decoder Only</text>
+    <rect x="445" y="105" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="490" y="130" text-anchor="middle" font-size="10" fill="#666">Encoder</text>
+    <rect x="445" y="155" width="90" height="35" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="490" y="175" text-anchor="middle" font-size="10" fill="#666">Bottleneck</text>
+    <rect x="445" y="195" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="490" y="220" text-anchor="middle" font-size="10" fill="#fff">Decoder</text>
+    <text x="490" y="255" text-anchor="middle" font-size="9" fill="#666">~3.6M params</text>
+  </g>
+  
+  <!-- Config E: Bottleneck -->
+  <g>
+    <text x="100" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">E: Bottleneck</text>
+    <rect x="55" y="325" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="100" y="350" text-anchor="middle" font-size="10" fill="#666">Encoder</text>
+    <rect x="55" y="375" width="90" height="35" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="100" y="395" text-anchor="middle" font-size="10" fill="#fff">Bottleneck</text>
+    <rect x="55" y="415" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="100" y="440" text-anchor="middle" font-size="10" fill="#666">Decoder</text>
+    <text x="100" y="475" text-anchor="middle" font-size="9" fill="#666">~0.8M params</text>
+  </g>
+  
+  <!-- Config F: Encoder + Bottleneck -->
+  <g>
+    <text x="230" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">F: Enc + Bottle</text>
+    <rect x="185" y="325" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="230" y="350" text-anchor="middle" font-size="10" fill="#fff">Encoder</text>
+    <rect x="185" y="375" width="90" height="35" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="230" y="395" text-anchor="middle" font-size="10" fill="#fff">Bottleneck</text>
+    <rect x="185" y="415" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="230" y="440" text-anchor="middle" font-size="10" fill="#666">Decoder</text>
+    <text x="230" y="475" text-anchor="middle" font-size="9" fill="#666">~4.4M params</text>
+  </g>
+  
+  <!-- Config G: Decoder + Bottleneck -->
+  <g>
+    <text x="360" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">G: Dec + Bottle</text>
+    <rect x="315" y="325" width="90" height="45" fill="#e0e0e0" stroke="#999" stroke-width="1" rx="3"/>
+    <text x="360" y="350" text-anchor="middle" font-size="10" fill="#666">Encoder</text>
+    <rect x="315" y="375" width="90" height="35" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="360" y="395" text-anchor="middle" font-size="10" fill="#fff">Bottleneck</text>
+    <rect x="315" y="415" width="90" height="45" fill="#4caf50" stroke="#2e7d32" stroke-width="2" rx="3"/>
+    <text x="360" y="440" text-anchor="middle" font-size="10" fill="#fff">Decoder</text>
+    <text x="360" y="475" text-anchor="middle" font-size="9" fill="#666">~4.4M params</text>
+  </g>
+  
+  <!-- Config H: Feed-forward -->
+  <g>
+    <text x="490" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">H: Feed-Forward</text>
+    <rect x="445" y="325" width="90" height="45" fill="#64b5f6" stroke="#1976d2" stroke-width="2" rx="3"/>
+    <text x="490" y="345" text-anchor="middle" font-size="9" fill="#fff">Encoder FF</text>
+    <rect x="445" y="375" width="90" height="35" fill="#64b5f6" stroke="#1976d2" stroke-width="2" rx="3"/>
+    <text x="490" y="395" text-anchor="middle" font-size="9" fill="#fff">Bottle FF</text>
+    <rect x="445" y="415" width="90" height="45" fill="#64b5f6" stroke="#1976d2" stroke-width="2" rx="3"/>
+    <text x="490" y="440" text-anchor="middle" font-size="9" fill="#fff">Decoder FF</text>
+    <text x="490" y="475" text-anchor="middle" font-size="9" fill="#666">~12M params</text>
+  </g>
+  
+  <!-- Research goals box -->
+  <g>
+    <rect x="570" y="100" width="310" height="380" fill="#f5f5f5" stroke="#757575" stroke-width="2" rx="5"/>
+    <text x="725" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Research Questions</text>
+    
+    <text x="590" y="155" font-size="10" fill="#555">1. Which layers are critical</text>
+    <text x="600" y="170" font-size="10" fill="#555">for medical imaging?</text>
+    
+    <text x="590" y="195" font-size="10" fill="#555">2. Does decoder outperform</text>
+    <text x="600" y="210" font-size="10" fill="#555">encoder (H1)?</text>
+    
+    <text x="590" y="235" font-size="10" fill="#555">3. Is bottleneck alone</text>
+    <text x="600" y="250" font-size="10" fill="#555">sufficient (H2)?</text>
+    
+    <text x="590" y="275" font-size="10" fill="#555">4. Attention vs feed-forward</text>
+    <text x="600" y="290" font-size="10" fill="#555">efficiency (H3)?</text>
+    
+    <text x="590" y="315" font-size="10" fill="#555">5. Can hybrid achieve &gt;95%</text>
+    <text x="600" y="330" font-size="10" fill="#555">quality &lt;2% params (H4)?</text>
+    
+    <text x="725" y="375" text-anchor="middle" font-size="11" font-weight="bold" fill="#d32f2f">Target:</text>
+    <text x="725" y="395" text-anchor="middle" font-size="11" font-weight="bold" fill="#d32f2f">Pareto-optimal</text>
+    <text x="725" y="415" text-anchor="middle" font-size="11" font-weight="bold" fill="#d32f2f">configuration</text>
+  </g>
+</svg>
