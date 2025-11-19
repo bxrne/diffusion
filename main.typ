@@ -2,31 +2,24 @@
 
 #show: hetvid.with(
   title: [Mini Project: Diffusion Models in Computer Vision],
-  author: "Adam Byrne & Dominick Stephens",
+  author: "Adam Byrne (22338004) & Dominick Stephens (22343288)",
   affiliation: "University of Limerick",
   header: "CS6524 - SOFTWARE MEETS WORLD 2025/26 SEM1",
-  date-created: "2025-11-77",
-  date-modified: "2025-11-17",
-  abstract: [This is abstract],
+  date-created: "2025-11-17",
+  date-modified: "2025-11-19",
+  abstract: [
+    We investigate layer-wise LoRA placement in 3D diffusion models for brain MRI synthesis. Using BraTS 2019, we train eight U-Net configurations varying LoRA injection across encoder, decoder, and bottleneck layers. We evaluate generation quality (FID, SSIM), anatomical accuracy (ventricular volume error, tumour Dice), and computational efficiency (parameters, training time, memory). 
+  ],
   toc: true,
 )
 
+#include "sections/01_literature_review.typ"
+#include "sections/02_dataset_selection.typ"
+#include "sections/03_model_architecture.typ"
+#include "sections/04_innovation.typ"
+#include "sections/05_implementation_plan.typ"
+#include "sections/06_challenges.typ"
 
-= Evidence from the Literature
+= References
 
-= Dataset Selection
-
-= Model Selection
-
-= Implementation
-
-== Challenges
-
-== Innovation
-
-= Analysis
-
-== Performance Comparison
-
-== Resource Usage
-
+#bibliography("references.bib", title: none, style: "harvard-cite-them-right")
