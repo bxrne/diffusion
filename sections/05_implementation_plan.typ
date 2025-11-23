@@ -1,7 +1,7 @@
 = Implementation Timeline
 
 == Week 1: Foundation and Base Model
-- Download and preprocess BraTS 2019 dataset (normalisation, resampling, skull stripping).
+- Download and preprocess BraTS 2020 dataset (normalisation, resampling, skull stripping).
 - Develop and test the data pipeline and training splits.
 - Implement and train 3D VAE model (10k steps, target SSIM >0.95).
 - Establish base latent diffusion model architecture and begin training (U-Net, DDPM, 50k steps).
