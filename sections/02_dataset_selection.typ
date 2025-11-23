@@ -2,8 +2,9 @@
 
 == Rationale
 
-For this investigation, we have selected the BraTS (Brain Tumour Segmentation) 2019 dataset as our primary training corpus @brats2019. This dataset provides high-quality, multi-modal MRI scans (T1, T1ce, T2, FLAIR) of brain tumours, offering substantial diversity in anatomical structures and pathological presentations. The BraTS dataset comprises 335 training cases with multiple MRI sequences per patient, providing sufficient data volume for training diffusion models whilst remaining computationally tractable for parameter-efficient fine-tuning experiments.
+For this investigation, we have selected the BraTS (Brain Tumour Segmentation) 2020 dataset as our primary training corpus @brats2020. This dataset provides high-quality, multi-modal MRI scans (T1, T1ce, T2, FLAIR) of brain tumours, offering substantial diversity in anatomical structures and pathological presentations. The BraTS dataset comprises 369 training and 125 validation cases with multiple MRI sequences per patient, providing sufficient data volume for training diffusion models whilst remaining computationally tractable for parameter-efficient fine-tuning experiments.
 
+This dataset is used for an annual segmentation challenge, ensuring well-curated data with expert annotations. We are particularly interested in generating synthetic MRI volumes that capture the complex anatomical and pathological variations present in brain tumours, making BraTS an ideal testbed for evaluating layer-wise LoRA placement strategies in 3D diffusion models.
 
 This dataset is a good candidate for this experiment as it has:
 + *Clinical relevance*: Brain imaging represents a domain where synthetic data generation holds particular value due to privacy concerns and data scarcity
@@ -24,10 +25,10 @@ Preprocessing follows established protocols for medical image normalisation:
 
 == Dataset Splits
 
-We partition the 335 BraTS cases as follows:
-- *Training set*: 260 cases (78%) for base model and LoRA fine-tuning
-- *Validation set*: 25 cases (7%) for hyperparameter selection and early stopping
-- *Test set*: 50 cases (15%) for final evaluation, held out from all training
+We partition the 369 and 125 BraTS cases as follows:
++ *Training set*: 369 cases for model training (pure training set from BraTS 2020) 
++ *Validation set*: 50 cases for hyperparameter tuning and early stopping (random subset from BraTS 2020 validation set)
++ *Test set*: 75 cases for final evaluation of model performance (remaining cases from BraTS 2020 validation set)
 
 This split ensures sufficient data for training whilst maintaining a robust test set for unbiased evaluation of layer-wise placement strategies.
 

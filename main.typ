@@ -8,7 +8,7 @@
   date-created: "2025-11-17",
   date-modified: "2025-11-19",
   abstract: [
-    We investigate layer-wise LoRA placement in 3D diffusion models for brain MRI synthesis. Using BraTS 2019, we train eight U-Net configurations varying LoRA injection across encoder, decoder, and bottleneck layers. We evaluate generation quality (FID, SSIM), anatomical accuracy (ventricular volume error, tumour Dice), and computational efficiency (parameters, training time, memory). 
+    We investigate layer-wise LoRA placement in 3D diffusion models for brain MRI synthesis. Using BraTS 2020, we train eight U-Net configurations varying LoRA injection across encoder, decoder, and bottleneck layers. We evaluate generation quality (FID, SSIM) and computational efficiency (parameters, training time, memory). 
   ],
   toc: true,
 )
