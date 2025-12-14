@@ -1,5 +1,27 @@
 = Results
 
+== VQVAE
+
+=== 4^3 Latent Space
+#figure(
+  image("../figures/vqvae4.png", width: 70%),
+  caption: [Reconstruction of samples with VQVAE with a 4^3 latent space]
+) <fig:4latent>
+
+=== 8^3 Latent Space
+#figure(
+  image("../figures/vqvae.png", width: 30%),
+  caption: [Reconstruction of samples with VQVAE with a 8^3 latent space]
+) <fig:8latent>
+
+== LDM 
+
+#figure(
+  image("../figures/ldm.png", width: 50%),
+  caption: [Generated Brain MRI Images (Slices from Each Channel)]
+) <fig:8latent>
+
+
 == Quantitative Evaluation
 /*
 === FID Scores
@@ -82,12 +104,6 @@
 === Training Losses
 
 #figure(
-  caption: [Training, validation, and testing loss curves across different LoRA placement configurations],
-)[
-  // Placeholder for training loss plot
-]
-
-#figure(
   kind: table,
   caption: [Loss values for each configuration (training, validation, and testing)],
 )[
@@ -161,3 +177,23 @@
   image("../figures/results.png", width: 100%),
   caption: [Results Graph of SSIM, Parameters and Training Convergence at epochs = 10]
 ) <fig:results>
+
+
+= Analysis
+
+== VQVAE
+The choice between an 8^3 and 4^3 latent space volume for the VQ-VAE in the BraTS 2020 context represents a fundamental trade-off between structural fidelity and computational feasibility. The BraTS dataset demands accurate preservation of complex, multi-modal pathological structures, such as the enhancing tumor core and peritumoral edema, which are encoded across the four input MRI sequences (T1, T1ce, T2, FLAIR). 
+
+The use of a highly aggressive 4^3 latent space imposes a substantial information bottleneck, where the VQ-VAE must compress all 4×32×32×32 input values into just 64 latent vectors. This compression risks significant spatial aliasing and loss of subtle anatomical detail, potentially resulting in synthesized images in which critical features, such as tumor boundaries, are blurred, reducing the clinical utility of the generated data. Conversely, adopting an 8^3 latent space dramatically improves fidelity by offering 8× the capacity to encode these features. 
+
+While superior at maintaining tumor morphology and inter-modal contrast, this increase directly translates into an 8× increase in the UNet's computational load. This necessitates higher VRAM usage and substantially prolongs training and inference times for the Latent Diffusion Model (LDM), pushing resource consumption closer to that of direct pixel-space diffusion models.
+
+== LDM
+The visual evidence provided by the "LDM Samples", when interpreted alongside the quantitative results of the ablation study, indicates that the Latent Diffusion Model successfully achieves structural synthesis of the 3D BraTS 2020 brain volumes within a parameter-constrained, low-resolution latent space. 
+
+The model effectively captures the macro-anatomical contours and preserves the qualitative contrast across the four MRI modalities (FLAIR, T1, T1ce, T2). However, the generated samples exhibit pronounced low-frequency artifacts, manifesting as blurring and residual graininess, consistent with the aggressive lossy compression imposed by the VQ-VAE's shallow latent space.
+
+== Ablation
+The provided plots visualize the results of an ablation study investigating the impact of different LoRA (Low-Rank Adaptation) placement strategies (Configurations A-G) on the performance and computational efficiency of a 3D UNet-based Latent Diffusion Model. Model performance is evaluated primarily using the Structural Similarity Index Measure (SSIM) and Peak Signal-to-Noise Ratio (PSNR) as a function of the number of trainable parameters.
+
+The ablation study decisively concludes that performance is highly sensitive to the layer-wise placement of LoRA. Configuration G is clearly superior, offering a 10% improvement in SSIM (from ≈0.00090 to ≈0.00100) while using less than 5% of the trainable parameters required by the full fine-tuning baseline (A). This suggests the critical layers for domain adaptation within the 3D UNet architecture reside in the modules targeted by Configuration G, likely concentrating LoRA insertion at the deepest layers (bottleneck) and/or the upsampling path (decoder).
