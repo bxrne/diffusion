@@ -1,34 +1,29 @@
 = Model Architecture
 
-=== Variational Autoencoder (VAE)
+=== Vector Quantized Variational Autoencoder (VQVAE)
 
-The VAE compresses 3D volumes from 128×128×128 to a 32× 32×32×4 latent representation, achieving 16× compression whilst preserving anatomical details. Architecture:
-- Encoder: 4 downsampling blocks with residual connections
-- Latent bottleneck: Gaussian distribution parameterisation
-- Decoder: 4 upsampling blocks with skip connections
-- Total parameters: ~50M (frozen after pre-training)
+The VQVAE compresses 3D volumes from 128×128×128×4 to an 8×8×8×64 latent representation, achieving 16× spatial compression whilst preserving anatomical details. Architecture:
+- Encoder: 2 downsampling blocks (128³ → 16³ → 8³) with residual connections
+- Quantizer: Discrete codebook with 256 embeddings, embedding dimension 64
+- Decoder: 2 upsampling blocks (8³ → 16³ → 128³) with residual connections
+- Total parameters: ~4M (4,020,836 parameters, frozen after pre-training)
+
+The VQVAE replaces the continuous latent distribution of standard VAEs with vector quantization, mapping encoder outputs to discrete codebook entries. This approach avoids posterior collapse by ensuring the latent space remains informative whilst maintaining high reconstruction fidelity @vandenoord2017neural.
 
 === U-Net Denoising Network
 
-The core denoising network operates in latent space with transformer-based blocks. The U-Net comprises:
+The core denoising network operates in the VQVAE latent space (8×8×8×64) with a compact architecture designed for efficiency:
 
-*Encoder Path* (4 levels):
-- Each level: 2 residual blocks + self-attention + downsampling
-- Channels: 128 → 256 → 512 → 512
-- Total encoder parameters: ~180M
+*Architecture*:
+- Input projection: 64 channels (from VQVAE embedding dimension) → 32 base channels
+- Encoder: 2 residual blocks with time embedding (no spatial downsampling)
+- Bottleneck: 2 residual blocks with time embedding
+- Decoder: 2 residual blocks with time embedding
+- Output projection: 32 base channels → 64 channels
+- Skip connection from encoder to decoder
+- Time embedding dimension: 128
 
-*Bottleneck* (1 level):
-- 2 residual blocks + self-attention
-- Channels: 512
-- Total bottleneck parameters: ~40M
-
-*Decoder Path* (4 levels):
-- Each level: 2 residual blocks + self-attention + upsampling
-- Channels: 512 → 512 → 256 → 128
-- Skip connections from encoder
-- Total decoder parameters: ~180M
-
-*Total U-Net parameters*: ~400M (base model)
+The compact design maintains spatial dimensions at 8×8×8 throughout, operating directly on the quantized latent space from the VQVAE. This architecture balances model capacity with computational efficiency for 3D medical image generation.
 
 == LoRA Integration Mechanism
 
@@ -58,18 +53,33 @@ Our layer-wise placement study systematically evaluates which combinations of th
 == Training Configuration
 
 *Noise Scheduler*:
-- Training: DDPM with 1000 diffusion steps
+- Training: DDPM with 500 diffusion timesteps (base model), 300 timesteps (LoRA fine-tuning)
 - Inference: DDIM with 50 steps for efficiency
 - Noise schedule: Cosine schedule for improved sample quality
 
-*Optimisation*:
+*VQVAE Pre-training*:
+- Optimiser: AdamW
+- Learning rate: $3 times 10^(-4)$
+- Batch size: 16 volumes
+- Epochs: 100
+- Target: SSIM >0.95
+
+*LDM Base Model Training*:
 - Optimiser: AdamW with $beta_1 = 0.9$, $beta_2 = 0.999$
 - Learning rate: $1 times 10^(-4)$ with cosine annealing
-- Batch size: 4 volumes (limited by GPU memory)
+- Batch size: 8 volumes (limited by GPU memory)
+- Epochs: 250
 - Mixed precision: FP16 training
 
+*LoRA Fine-tuning*:
+- Optimiser: AdamW
+- Learning rate: $1 times 10^(-4)$
+- Batch size: 16 volumes
+- Epochs: 50
+- LoRA rank: 16
+
 *Training Phases*:
-+ Phase 1 (10k steps): Pre-train VAE on full-resolution volumes
-+ Phase 2 (50k steps): Train base U-Net diffusion model
-+ Phase 3 (5k steps): Fine-tune with LoRA on medical imaging domain
++ Phase 1 (100 epochs): Pre-train VQVAE on full-resolution volumes
++ Phase 2 (250 epochs): Train base U-Net diffusion model in latent space
++ Phase 3 (50 epochs): Fine-tune with LoRA on medical imaging domain
 

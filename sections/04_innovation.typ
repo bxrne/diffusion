@@ -58,7 +58,7 @@ We evaluate eight LoRA placement strategies with fixed rank $r = 16$:
 === Analysis
 
 For each configuration:
-- Train 5k steps on BraTS training set (260 volumes)
+- Train 50 epochs (300 diffusion timesteps) on BraTS training set (369 cases)
 - Generate 50 synthetic volumes on held-out test set
 - Compute metrics with 95% confidence intervals
 - Statistical significance testing (Wilcoxon signed-rank)
