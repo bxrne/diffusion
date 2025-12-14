@@ -3,14 +3,14 @@
 == Week 1: Foundation and Base Model
 - Download and preprocess BraTS 2020 dataset (normalisation, resampling, skull stripping).
 - Develop and test the data pipeline and training splits.
-- Implement and train 3D VAE model (10k steps, target SSIM >0.95).
-- Establish base latent diffusion model architecture and begin training (U-Net, DDPM, 50k steps).
-- Deliverables: Preprocessed dataset, trained VAE, base model checkpoint, data visualisation notebook.
+- Implement and train 3D VQVAE model (100 epochs, batch size 16, target SSIM >0.95).
+- Establish base latent diffusion model architecture and begin training (U-Net, DDPM, 250 epochs, 500 timesteps).
+- Deliverables: Preprocessed dataset, trained VQVAE, base model checkpoint, data visualisation notebook.
 
 == Week 2: LoRA Placement Implementation & Experiments
 - Integrate LoRA parameter injection for attention/feed-forward layers in codebase.
 - Define and implement 8 layer-wise placement configs (A-H, fixed rank r=16).
-- Train all configs (5k steps each); monitor convergence and resource use.
+- Train all configs (50 epochs each, 300 timesteps); monitor convergence and resource use.
 - Develop and validate evaluation metrics (FID, SSIM, PSNR, LPIPS, anatomical metrics).
 - Deliverables: All config checkpoints, full evaluation results for each config, learning curves.
 
