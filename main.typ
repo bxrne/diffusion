@@ -13,12 +13,23 @@
   toc: true,
 )
 
+#outline(
+  title: [List of Figures],
+  target: figure.where(kind: none),
+)
+
+#outline(
+  title: [List of Tables],
+  target: figure.where(kind: table),
+)
+
 #include "sections/01_literature_review.typ"
 #include "sections/02_dataset_selection.typ"
 #include "sections/03_model_architecture.typ"
 #include "sections/04_innovation.typ"
 #include "sections/05_implementation_plan.typ"
 #include "sections/06_challenges.typ"
+#include "sections/07_results.typ"
 
 = References
 
