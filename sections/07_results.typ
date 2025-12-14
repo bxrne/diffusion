@@ -19,7 +19,7 @@
 #figure(
   image("../figures/ldm.png", width: 50%),
   caption: [Generated Brain MRI Images (Slices from Each Channel)]
-) <fig:8latent>
+) <fig:ldm>
 
 
 == Quantitative Evaluation
